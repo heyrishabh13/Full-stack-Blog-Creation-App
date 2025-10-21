@@ -11,31 +11,21 @@ const addComment = async (req, res) => {
   }
 };
 
-const getAllCommentByBlogId = async (req, res) => {
-  try {
-    const comments = await Comment.findAll({
-      where: {
-        blogId: req.params.id,
-        include: ["comment"],
-      },
-    });
-    if (!comments) {
-      res.status(404).send("Comments not found");
-    }
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
 const deleteComment = async (req, res) => {
   try {
-    const res = await Comment.destroy({
+    const { id } = req.params;
+    const response = await Comment.destroy({
       where: {
-        id: req.params.id,
+        id: id,
       },
     });
     res.status(200).send(`Comment with id: ${id} deleted successfully.`);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
+};
+
+module.exports = {
+  addComment,
+  deleteComment,
 };

@@ -24,3 +24,27 @@ const getAllBlogs = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+const getAllCommentByBlogId = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const comments = await Comment.findAll({
+      where: {
+        blogId: id,
+      },
+      attributes: { exclude: ["id", "blogId"] },
+    });
+    if (!comments) {
+      res.status(404).send("Comments not found");
+    }
+    res.status(200).json(comments);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+module.exports = {
+  addBlogs,
+  getAllBlogs,
+  getAllCommentByBlogId,
+};
