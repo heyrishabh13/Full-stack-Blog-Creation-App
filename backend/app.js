@@ -3,6 +3,9 @@ const db = require("./utils/db-connection");
 
 const app = express();
 
+// Models
+require("./models");
+
 db.sync({ force: true })
   .then(() => {
     app.listen(3000, () => {
